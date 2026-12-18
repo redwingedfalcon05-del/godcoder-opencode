@@ -1,0 +1,88 @@
+# BlissWisps configuration
+# Author: JackXtop
+#
+# All distances are in blocks, all times are in ticks (20 ticks = 1 second)
+# unless a key explicitly says seconds.
+
+enabled: true
+
+# Players farther than this from the wisp do not receive its particles.
+# Set to 0 to send to everyone in the same world.
+view-radius: 48.0
+
+# Height of the wisp centre above the player's feet.
+anchor-height: 2.9
+
+# The floating name above the wisp player.
+label:
+  enabled: true
+  height: 2.2
+  # form: Balance / Manifestation (matches the original BlissGems label)
+  # player: the owner's name
+  # both: "Name Balance"
+  text: form
+
+# Match the BlissGems morph model: the player is hidden from everyone else.
+# Set to false to keep the player visible and render only the particle aura.
+hide-player: true
+
+# NEAREST_VIEWER, OWNER or FIXED.
+# FIXED uses fixed-yaw below.
+billboard-target: NEAREST_VIEWER
+fixed-yaw: 0.0
+
+# Refuse to start a BlissWisps form if a BlissGems wisp label is nearby.
+# This prevents two wisps being visible at once.
+detect-blissgems-morph: true
+
+# While a BlissWisps form is active, block /bliss wisp (and /gems, /bg)
+# so a second wisp cannot be started. Nothing in BlissGems is modified.
+block-blissgems-wisp-command: true
+
+# Per-wisp and server-wide particle ceilings per tick.
+max-particles-per-tick: 72
+global-max-particles-per-tick: 600
+
+balance:
+  enabled: true
+  entry-ticks: 60
+  petals: 6
+  radius: 1.76
+  idle-spin-seconds: 16.0
+  move-spin-seconds: 8.0
+  still-ticks-for-soul: 40
+  still-speed: 0.01
+  move-enter-speed: 0.075
+  move-exit-speed: 0.020
+  dust-color: "#F5F5F5"
+
+manifestation:
+  enabled: true
+  entry-ticks: 40
+  arms: 8
+  radius: 1.55
+  spin-seconds: 22.0
+  dark-color: "#0C1A22"
+  mote-radius: 2.35
+  mote-palette:
+    - "#963CDD"
+    - "#AA96DC"
+    - "#5A82D2"
+    - "#C83228"
+    - "#C82882"
+
+speech:
+  enabled: true
+  radius: 32.0
+  # typewriter, solid or gradient
+  style: typewriter
+  color: "#D9D9D9"
+  gradient-from: "#8FD8D2"
+  gradient-to: "#FFFFFF"
+  prefix: ""
+  chars-per-tick: 1
+  hold-ticks: 40
+  blink-period-ticks: 20
+  min-interval-ticks: 10
+  max-length: 256
+  include-owner: true

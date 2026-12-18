@@ -1,0 +1,23 @@
+name: BlissWisps
+version: '${version}'
+main: dev.jackxtop.blisswisps.BlissWispsPlugin
+api-version: '1.21'
+author: JackXtop
+description: Original wisp visual rework for BlissGems Balance and Manifestation forms.
+website: https://github.com/JackXtop
+depend: [BlissGems]
+commands:
+  bwisp:
+    description: Take on or leave a BlissWisps form.
+    usage: /bwisp <balance|manifestation|off> [player]
+    aliases: [blisswisps]
+    permission: blisswisps.use
+permissions:
+  blisswisps.use:
+    description: Allows using /bwisp on yourself.
+    default: true
+  blisswisps.admin:
+    description: Allows /bwisp reload and applying forms to other players.
+    default: op
+    children:
+      blisswisps.use: true
