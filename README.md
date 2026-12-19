@@ -1,12 +1,12 @@
-# godcoder OpenCode
+# godcoder OpenCode v2
 
 <p align="center">
-  <strong>OpenCode coding workspace for godcoder</strong>
+  <strong>OpenCode coding workspace and Minecraft plugins for godcoder</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/redwingedfalcon05-del/godcoder-web"><img alt="Web companion" src="https://img.shields.io/badge/Companion-godcoder_web-78e5c1?style=for-the-badge"></a>
-  <img alt="Java" src="https://img.shields.io/badge/Java-21-f89820?style=for-the-badge">
+  <img alt="Java" src="https://img.shields.io/badge/Java-21%2F25-f89820?style=for-the-badge">
   <img alt="Gradle" src="https://img.shields.io/badge/Gradle-9.6-02303A?style=for-the-badge">
   <img alt="License" src="https://img.shields.io/badge/License-TBD-ef6f6c?style=for-the-badge">
 </p>
@@ -16,7 +16,14 @@
 
 ## Overview
 
-This repository is the OpenCode-oriented coding workspace for godcoder. It provides Java 21 and Gradle project structure plus repository instructions that keep implementation consistent across the Web and OpenCode environments.
+This repository is the OpenCode-oriented coding workspace for godcoder. It provides Java 21/25 and Gradle project structure, repository instructions that keep implementation consistent across the Web and OpenCode environments, and Minecraft Paper plugins.
+
+## What's New in v2
+
+- Restored the Gradle wrapper JAR so `./gradlew build` works out of the box.
+- Added [`bountyboard/`](bountyboard/README.md): a complete, self-contained Paper bounty plugin with XP-level bounties, YAML persistence, permissions, tab completion, configurable messages, and JUnit tests.
+- Verified `bountyboard` builds and passes its 5 tests on Java 21 and Java 25, and loads on Paper 1.21.11 (Java 21) and Paper 26.3 (Java 25).
+- Bumped BlissWisps to release 2.0.0 and refreshed the shared coding instructions for live facts.
 
 ## Coding Rules
 
@@ -34,7 +41,7 @@ Key rules:
 
 ## Requirements
 
-- Java 21
+- Java 21 or Java 25
 - Gradle 9.6 or the included wrapper
 - OpenCode
 - Optional local Ollama `godcoder` model
@@ -49,10 +56,11 @@ Key rules:
 
 ```text
 GODCODER.md              godcoder coding instructions
-build.gradle.kts         Java/Gradle build configuration
+build.gradle.kts         BlissWisps Java/Gradle build configuration
 settings.gradle.kts      Gradle project settings
 docs/                    implementation research and specifications
-src/main/java/           Java source code
+src/main/java/           BlissWisps Java source code
+bountyboard/             BountyBoard Paper bounty plugin (standalone Gradle project)
 ```
 
 ## Development
@@ -60,7 +68,13 @@ src/main/java/           Java source code
 ```bash
 ./gradlew clean build
 ./gradlew test
+
+# BountyBoard plugin (standalone project)
+./gradlew -p bountyboard test
+./gradlew -p bountyboard build
 ```
+
+Set `JAVA_HOME` to JDK 21 or JDK 25 before building.
 
 ## Companion Web App
 

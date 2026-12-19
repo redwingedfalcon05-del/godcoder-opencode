@@ -1,0 +1,37 @@
+minimum-bounty: 1
+maximum-bounty: 1000
+page-size: 8
+broadcast-claims: true
+messages:
+  prefix: "[BountyBoard] "
+  no-permission: "You do not have permission to do that."
+  player-only: "Only players can place bounties."
+  unknown-subcommand: "Unknown subcommand '{subcommand}'. Run /bounty help."
+  invalid-amount: "Amount must be a whole number between {min} and {max}."
+  not-enough-levels: "You need {amount} XP levels to place that bounty."
+  self-bounty: "You cannot place a bounty on yourself."
+  target-not-found: "Player {player} was not found."
+  max-bounty-exceeded: "That player's total bounty cannot exceed {max} XP levels."
+  placed: "Placed a {amount} XP-level bounty on {player} (total: {total})."
+  placed-broadcast: "{player} now has a bounty of {total} XP levels!"
+  claimed: "You claimed the {amount} XP-level bounty on {player}!"
+  claimed-broadcast: "{killer} claimed the {amount} XP-level bounty on {player}!"
+  removed: "Removed the {amount} XP-level bounty on {player}."
+  no-bounty: "No active bounty for {player}."
+  empty-list: "There are no active bounties."
+  list-header: "Active bounties (page {page}/{pages}, total {total} XP levels):"
+  list-entry: "{rank}. {player} - {amount} XP levels"
+  list-footer: "Use /bounty list {next} to see more."
+  info: "{player} has a bounty of {amount} XP levels."
+  invalid-page: "Invalid page. Use /bounty list <page> (1-{pages})."
+  reloaded: "BountyBoard reloaded ({count} active bounties)."
+  usage-place: "Usage: /bounty place <player> <amount> ({min}-{max} XP levels)."
+  usage-info: "Usage: /bounty info <player>."
+  usage-remove: "Usage: /bounty remove <player>."
+  help-header: "BountyBoard commands:"
+  help:
+    - "/bounty list [page] - view active bounties"
+    - "/bounty place <player> <amount> - place a bounty using XP levels"
+    - "/bounty info <player> - show a player's bounty"
+    - "/bounty remove <player> - remove a bounty (admin)"
+    - "/bounty reload - reload config and data (admin)"

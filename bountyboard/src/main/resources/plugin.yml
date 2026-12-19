@@ -1,0 +1,22 @@
+name: BountyBoard
+version: '${version}'
+main: dev.jackxtop.bountyboard.BountyBoardPlugin
+api-version: '1.21'
+description: Player bounty system with XP-level rewards and YAML persistence.
+author: JackXtop
+website: https://github.com/redwingedfalcon05-del/godcoder-opencode
+commands:
+  bounty:
+    description: Place and manage player bounties.
+    usage: /bounty <help|list|place|info|remove|reload>
+    aliases: [bounties, bb]
+permissions:
+  bountyboard.use:
+    description: Allows viewing the bounty board and info.
+    default: true
+  bountyboard.place:
+    description: Allows placing bounties on other players.
+    default: true
+  bountyboard.admin:
+    description: Allows removing bounties and reloading BountyBoard.
+    default: op
