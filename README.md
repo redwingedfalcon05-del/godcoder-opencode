@@ -25,6 +25,11 @@ This repository is the OpenCode-oriented coding workspace for godcoder. It provi
 - Verified `bountyboard` builds and passes its 5 tests on Java 21 and Java 25, and loads on Paper 1.21.11 (Java 21) and Paper 26.3 (Java 25).
 - Bumped BlissWisps to release 2.0.0 and refreshed the shared coding instructions for live facts.
 
+## What's New in v2.0.1
+
+- Bumped to version 2.0.1
+- Added Ollama model installation instructions (pull `qwen2.5:7b` for General, `qwen2.5-coder:7b` for Coding)
+
 ## Coding Rules
 
 The complete instruction set is in [`GODCODER.md`](GODCODER.md).
@@ -45,6 +50,35 @@ Key rules:
 - Gradle 9.6 or the included wrapper
 - OpenCode
 - Optional local Ollama `godcoder` model
+
+## Install the Ollama Model
+
+The companion godcoder Web app uses a local Ollama model. Install Ollama, then pull the models used by Coding and General mode:
+
+```bash
+# Install Ollama (if not already installed)
+curl -fsSL https://ollama.com/install.sh | sh
+
+# Pull the models (General uses qwen2.5:7b, Coding uses qwen2.5-coder:7b)
+ollama pull qwen2.5:7b
+ollama pull qwen2.5-coder:7b
+```
+
+To use the 7B models, set these in the Web app's `.env` (never commit `.env`):
+
+```bash
+OLLAMA_MODEL_GENERAL=qwen2.5:7b
+OLLAMA_MODEL_CODING=qwen2.5-coder:7b
+```
+
+Or keep the single `godcoder` model name by creating an Ollama model from a pulled blob:
+
+```bash
+ollama create godcoder -f Modelfile
+```
+
+where `Modelfile` contains `FROM qwen2.5-coder:7b` (or your preferred base).
+
 
 ## Quick Start
 
