@@ -53,31 +53,34 @@ Key rules:
 
 ## Install the Ollama Model
 
-The companion godcoder Web app uses a local Ollama model. Install Ollama, then pull the models used by Coding and General mode:
+The companion godcoder Web app uses a local Ollama model. Install Ollama, then create the `godcoder` model:
 
 ```bash
 # Install Ollama (if not already installed)
 curl -fsSL https://ollama.com/install.sh | sh
 
-# Pull the models (General uses qwen2.5:7b, Coding uses qwen2.5-coder:7b)
+# Pull your base model (for example qwen2.5-coder:7b)
+ollama pull qwen2.5-coder:7b
+
+# Create the godcoder model from the base blob
+ollama create godcoder -f Modelfile
+```
+
+where `Modelfile` contains `FROM qwen2.5-coder:7b` (or whatever base model you want `godcoder` built on).
+
+If you want to use different base models for General vs Coding mode in the Web app, pull them separately and set per-mode overrides:
+
+```bash
 ollama pull qwen2.5:7b
 ollama pull qwen2.5-coder:7b
 ```
-
-To use the 7B models, set these in the Web app's `.env` (never commit `.env`):
 
 ```bash
 OLLAMA_MODEL_GENERAL=qwen2.5:7b
 OLLAMA_MODEL_CODING=qwen2.5-coder:7b
 ```
 
-Or keep the single `godcoder` model name by creating an Ollama model from a pulled blob:
-
-```bash
-ollama create godcoder -f Modelfile
-```
-
-where `Modelfile` contains `FROM qwen2.5-coder:7b` (or your preferred base).
+## Quick Start
 
 
 ## Quick Start
