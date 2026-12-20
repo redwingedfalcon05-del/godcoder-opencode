@@ -28,7 +28,7 @@ This repository is the OpenCode-oriented coding workspace for godcoder. It provi
 ## What's New in v2.0.1
 
 - Bumped to version 2.0.1
-- Added Ollama model installation instructions (pull `qwen2.5:7b` for General, `qwen2.5-coder:7b` for Coding)
+- Added a complete `godcoder` model installation tutorial and shipped the model definition in [`ollama/Modelfile`](ollama/Modelfile)
 
 ## Coding Rules
 
@@ -51,37 +51,32 @@ Key rules:
 - OpenCode
 - Optional local Ollama `godcoder` model
 
-## Install the Ollama Model
+## Install the godcoder Model
 
-The companion godcoder Web app uses a local Ollama model. Install Ollama, then create the `godcoder` model:
+This repository contains the godcoder [`ollama/Modelfile`](ollama/Modelfile) used by the companion Web app. Install Ollama and create the model:
 
 ```bash
-# Install Ollama (if not already installed)
+# 1. Install Ollama (skip if already installed)
 curl -fsSL https://ollama.com/install.sh | sh
 
-# Pull your base model (for example qwen2.5-coder:7b)
-ollama pull qwen2.5-coder:7b
+# 2. Put the godcoder model file (godcoder-Q4_K_M.gguf) next to Modelfile
+cd ollama
 
-# Create the godcoder model from the base blob
+# 3. Create the godcoder model
 ollama create godcoder -f Modelfile
+
+# 4. Verify
+ollama run godcoder "hello"
 ```
 
-where `Modelfile` contains `FROM qwen2.5-coder:7b` (or whatever base model you want `godcoder` built on).
+The Modelfile configures the godcoder system prompt, ChatML template, and generation settings (`temperature 0.2`, `top_p 0.9`, `top_k 40`, `repeat_penalty 1.1`, `num_ctx 16384`).
 
-If you want to use different base models for General vs Coding mode in the Web app, pull them separately and set per-mode overrides:
+Then set this in the Web app's `.env` (never commit `.env`):
 
 ```bash
-ollama pull qwen2.5:7b
-ollama pull qwen2.5-coder:7b
+OLLAMA_MODEL=godcoder
+OLLAMA_URL=http://127.0.0.1:11434
 ```
-
-```bash
-OLLAMA_MODEL_GENERAL=qwen2.5:7b
-OLLAMA_MODEL_CODING=qwen2.5-coder:7b
-```
-
-## Quick Start
-
 
 ## Quick Start
 
