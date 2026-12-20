@@ -25,6 +25,11 @@ This repository is the OpenCode-oriented coding workspace for godcoder. It provi
 - Verified `bountyboard` builds and passes its 5 tests on Java 21 and Java 25, and loads on Paper 1.21.11 (Java 21) and Paper 26.3 (Java 25).
 - Bumped BlissWisps to release 2.0.0 and refreshed the shared coding instructions for live facts.
 
+## What's New in v2.1.1
+
+- Bumped to version 2.1.1 to match the companion Web app v2.1.1, where general-mode statements and greetings skip web search and token streaming renders faster
+- Verified BlissWisps 2.1.1 builds on Java 21 and Java 25, and bountyboard builds and passes its tests on both
+
 ## What's New in v2.0.1
 
 - Bumped to version 2.0.1
