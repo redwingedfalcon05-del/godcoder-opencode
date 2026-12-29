@@ -13,7 +13,7 @@
 </p>
 
 > **Companion repository:** [godcoder Web](https://github.com/redwingedfalcon05-del/godcoder-web)  
-> **Models (pick your VRAM):** [🪶 0.5B](https://github.com/redwingedfalcon05-del/godcoder-model-0.5b) · [🚀 1.5B](https://github.com/redwingedfalcon05-del/godcoder-model-1.5b) · [💪 7B](https://github.com/redwingedfalcon05-del/godcoder-model-7b)  
+> **Models (pick your VRAM):** [🪶 0.5B](https://github.com/redwingedfalcon05-del/godcoder-model-0.5b) · [🚀 1.5B](https://github.com/redwingedfalcon05-del/godcoder-model-1.5b) · [⚡ 3B](https://github.com/redwingedfalcon05-del/godcoder-model-3b) · [💪 7B](https://github.com/redwingedfalcon05-del/godcoder-model-7b) · [🧠 14B](https://github.com/redwingedfalcon05-del/godcoder-model-14b) · [🔭 32B](https://github.com/redwingedfalcon05-del/godcoder-model-32b)  
 > **Discord:** [Join the godcoder community](https://discord.gg/Ntjs9MXvHZ)
 
 ---
@@ -171,6 +171,9 @@ License terms pending — see LICENSE.
   <a href="https://github.com/redwingedfalcon05-del/godcoder-web">godcoder Web companion</a> •
   <a href="https://github.com/redwingedfalcon05-del/godcoder-model-0.5b">0.5B</a> •
   <a href="https://github.com/redwingedfalcon05-del/godcoder-model-1.5b">1.5B</a> •
+  <a href="https://github.com/redwingedfalcon05-del/godcoder-model-3b">3B</a> •
   <a href="https://github.com/redwingedfalcon05-del/godcoder-model-7b">7B</a> •
+  <a href="https://github.com/redwingedfalcon05-del/godcoder-model-14b">14B</a> •
+  <a href="https://github.com/redwingedfalcon05-del/godcoder-model-32b">32B</a> •
   <a href="https://discord.gg/Ntjs9MXvHZ">Discord</a>
 </p>

@@ -1,8 +1,9 @@
 # godcoder — buildable from the public Ollama registry (no local .gguf needed).
 # One command:  ollama create godcoder -f ollama/Modelfile
-# Pulls the qwen2:7b base (runs on 8 GB+ VRAM cards and CPU) and applies the
-# godcoder identity + behavior prompt. Other tiers: godcoder-model-0.5b / -1.5b.
-FROM qwen2:7b
+# Pulls the qwen2.5:7b base (runs on 8 GB+ VRAM cards and CPU) and applies the
+# godcoder identity + behavior prompt. Full tier ladder: godcoder-model-0.5b /
+# -1.5b / -3b / -7b / -14b / -32b.
+FROM qwen2.5:7b
 
 PARAMETER temperature 0.2
 PARAMETER top_p 0.9
